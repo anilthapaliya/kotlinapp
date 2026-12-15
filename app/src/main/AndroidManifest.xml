@@ -12,9 +12,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.KotlinApp">
         <activity
+            android:name=".GuestActivity"
+            android:exported="false"
+            android:label="@string/title_activity_guest"
+            android:theme="@style/Theme.KotlinApp" />
+        <activity
             android:name=".LandingActivity"
             android:exported="true"
-            android:label="@string/title_activity_landing"
             android:theme="@style/Theme.KotlinApp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -24,8 +28,7 @@
         </activity>
         <activity
             android:name=".LoginActivity"
-            android:theme="@style/Theme.KotlinApp.SplashScreen">
-        </activity>
+            android:theme="@style/Theme.KotlinApp.SplashScreen"></activity>
         <activity
             android:name=".SignupActivity"
             android:exported="false" />

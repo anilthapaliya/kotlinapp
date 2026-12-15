@@ -22,7 +22,8 @@
         android:layout_marginBottom="40dp"
         android:fontFamily="sans-serif"
         android:text="Cooksy"
-        android:textSize="35sp"
+        android:textColor="@color/black"
+        android:textSize="25sp"
         android:textStyle="bold" />
 
     <EditText
@@ -35,6 +36,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="20dp"
         android:hint="Password"/>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -63,11 +65,15 @@
         android:layout_marginTop="30dp"
         android:layout_marginBottom="40dp"
         android:text="I agree to the Terms and Conditions" />
+
     <com.google.android.material.button.MaterialButton
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        app:cornerRadius="20dp"
+        android:layout_height="60dp"
+        app:cornerRadius="4dp"
         android:textSize="18sp"
-        android:text="LOGIN" />
+        android:textAllCaps="false"
+        android:backgroundTint="@color/black"
+        android:textColor="@color/white"
+        android:text="Login" />
 
 </LinearLayout>
