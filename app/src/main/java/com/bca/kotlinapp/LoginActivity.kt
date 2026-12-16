@@ -120,7 +120,11 @@ fun borderInputPassword() {
 @Composable
 fun displayButton() {
 
-    ElevatedButton(onClick = { },
+    val context = LocalContext.current
+    ElevatedButton(onClick = {
+        context.startActivity(Intent(context, HomeActivity::class.java))
+        (context as ComponentActivity).finish()
+    },
         shape = RoundedCornerShape(4.dp),
         modifier = Modifier.fillMaxWidth()
             .padding(vertical = 20.dp).height(50.dp),
