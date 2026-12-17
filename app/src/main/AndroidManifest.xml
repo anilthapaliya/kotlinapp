@@ -32,7 +32,7 @@
         <activity
             android:name=".LandingActivity"
             android:exported="true"
-            android:theme="@style/Theme.KotlinApp" >
+            android:theme="@style/Theme.KotlinApp.SplashScreen" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -41,7 +41,7 @@
         </activity>
         <activity
             android:name=".LoginActivity"
-            android:theme="@style/Theme.KotlinApp.SplashScreen" />
+            android:exported="false"/>
         <activity
             android:name=".SignupActivity"
             android:exported="false" />
