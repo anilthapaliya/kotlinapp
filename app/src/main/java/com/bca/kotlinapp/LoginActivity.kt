@@ -123,14 +123,16 @@ fun displayButton(user: String, pass: String) {
     val context = LocalContext.current
     ElevatedButton(onClick = {
         // Perform validation; check username and password
-        if (user.isEmpty() || pass.isEmpty()) {
+        /*if (user.isEmpty() || pass.isEmpty()) {
             Toast.makeText(context, "Please enter username or password",
                 Toast.LENGTH_LONG).show()
         }
         else {
             context.startActivity(Intent(context, HomeActivity::class.java))
             (context as ComponentActivity).finish()
-        }
+        }*/
+        context.startActivity(Intent(context, HomeActivity::class.java))
+        (context as ComponentActivity).finish()
     },
         shape = RoundedCornerShape(4.dp),
         modifier = Modifier.fillMaxWidth()
