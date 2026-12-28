@@ -41,6 +41,13 @@ import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.bca.kotlinapp.ui.theme.KotlinAppTheme
 import androidx.core.net.toUri
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class LandingActivity : ComponentActivity() {
 
@@ -56,8 +63,33 @@ class LandingActivity : ComponentActivity() {
                 }
             }
         }
+
+        // Perform some task
+        val job = lifecycleScope.launch(Dispatchers.IO) {
+            // Parallel execution
+            async {
+                performTask1()
+            }
+            async(Dispatchers.Default) {
+                performTask2()
+            }
+        }
+
+        job.cancel()
     }
 
+}
+
+suspend fun performTask1() {
+    println("Background work 1 started ..")
+    delay(4000)
+    println("Background work 1 completed ..")
+}
+
+suspend fun performTask2() {
+    println("Background work 2 started ..")
+    delay(3000)
+    println("Background work 2 completed ..")
 }
 
 @Composable
@@ -101,6 +133,7 @@ fun button(value: String, bgColor: Color, fontColor: Color) {
         val intent = Intent(context, LoginActivity::class.java)
         intent.putExtra("what_happened", "Login Requested")
         context.startActivity(intent)
+        (context as ComponentActivity).finish()
     },
         shape = RoundedCornerShape(4.dp),
         modifier = Modifier.fillMaxWidth()
